@@ -1919,7 +1919,7 @@ function openReportModal(id) {
       <div>
         <p class="font-semibold text-gray-500">Disahkan oleh,</p>
         <div class="h-12 border-b border-gray-400 mt-2"></div>
-        <p class="font-bold text-gray-800 mt-2">Pn. Siti Rahmah binti Ismail</p>
+        <p class="font-bold text-gray-800 mt-2">Encik Azamzaki bin Abdul Malik</p>
         <p class="text-gray-500">PK Kokurikulum, SK Pulau Indah 2</p>
       </div>
     </div>

@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Pengurusan Kokurikulum SK Pulau Indah 2 2027</title>
+  <link rel="icon" type="image/png" href="assets/logo-skpi2.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandOrange: '#F37021',
+            brandOrangeDark: '#D95D12',
+            brandGreen: '#0B6E34',
+            brandGreenDark: '#074F25',
+            brandSlate: '#1E293B',
+            brandBg: '#F4F6F8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(17, 24, 39, 0.08)',
+            card: '0 4px 20px -2px rgba(17, 24, 39, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-brandBg text-[#111827] font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo & Tajuk -->
+        <a href="#utama" onclick="return navigateTo('utama')" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 md:w-12 md:h-12 rounded-full bg-white p-0.5 shadow-md ring-1 ring-gray-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <img src="assets/logo-skpi2.png" alt="Logo SK Pulau Indah 2" class="w-full h-full object-contain rounded-full" />
+          </div>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold text-base md:text-lg text-[#111827] tracking-tight">SKPI 2</div>
+            <div class="text-[11px] md:text-xs font-semibold text-brandGreen">Kokurikulum 2027</div>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Navigasi utama">
+          <a href="#utama" data-nav="utama" onclick="return navigateTo('utama')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Utama</a>
+          <a href="#keahlian" data-nav="keahlian" onclick="return navigateTo('keahlian')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Keahlian Unit</a>
+          <a href="#rumah-sukan" data-nav="rumah-sukan" onclick="return navigateTo('rumah-sukan')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Rumah Sukan</a>
+          <a href="#statistik" data-nav="statistik" onclick="return navigateTo('statistik')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Statistik</a>
+          <a href="#laporan" data-nav="laporan" onclick="return navigateTo('laporan')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Laporan Mingguan</a>
+          <a href="#pendaftaran" data-nav="pendaftaran" onclick="return navigateTo('pendaftaran')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Pendaftaran Tahun 4</a>
+        </nav>
+
+        <!-- Butang Tindakan Utama -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button type="button" onclick="openModal()" class="inline-flex items-center gap-1.5 bg-brandOrange hover:bg-brandOrangeDark text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+            <span>Daftar Tahun 4</span>
+          </button>
+
+          <!-- Hamburger Mobile -->
+          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-100" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-gray-100 space-y-1">
+        <a href="#utama" data-nav-mobile="utama" onclick="toggleMobileMenu(false); return navigateTo('utama')" class="nav-link-mobile block px-3 py-2 rounded-lg text-sm font-semibold transition">Utama</a>
+        <a href="#keahlian" data-nav-mobile="keahlian" onclick="toggleMobileMenu(false); return navigateTo('keahlian')" class="nav-link-mobile block px-3 py-2 rounded-lg text-sm font-semibold transition">Keahlian Unit</a>
+        <a href="#rumah-sukan" data-nav-mobile="rumah-sukan" onclick="toggleMobileMenu(false); return navigateTo('rumah-sukan')" class="nav-link-mobile block px-3 py-2 rounded-lg text-sm font-semibold transition">Rumah Sukan</a>
+        <a href="#statistik" data-nav-mobile="statistik" onclick="toggleMobileMenu(false); return navigateTo('statistik')" class="nav-link-mobile block px-3 py-2 rounded-lg text-sm font-semibold transition">Statistik</a>
+        <a href="#laporan" data-nav-mobile="laporan" onclick="toggleMobileMenu(false); return navigateTo('laporan')" class="nav-link-mobile block px-3 py-2 rounded-lg text-sm font-semibold transition">Laporan Mingguan</a>
+        <a href="#pendaftaran" data-nav-mobile="pendaftaran" onclick="toggleMobileMenu(false); return navigateTo('pendaftaran')" class="nav-link-mobile block px-3 py-2 rounded-lg text-sm font-semibold transition">Pendaftaran Tahun 4</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="appPages" class="min-h-[65vh]">
+  <!-- ==================== HALAMAN: UTAMA ==================== -->
+  <div data-page="utama" class="page-view">
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="utama" class="relative hero-gradient text-white pt-14 pb-28 md:pt-20 md:pb-36 overflow-hidden">
+    <!-- Latar Belakang Bangunan Sekolah (30% Opacity) -->
+    <img
+      src="assets/bangunan-skpi2.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover object-[center_32%] opacity-30 pointer-events-none select-none"
+    />
+
+    <!-- Corak Bulatan Halus Latar Belakang -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-brandOrange/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="mx-auto mb-5 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-1.5 shadow-xl ring-4 ring-white/25 flex items-center justify-center">
+        <img src="assets/logo-skpi2.png" alt="Lencana Rasmi Sekolah Kebangsaan Pulau Indah 2" class="w-full h-full object-contain rounded-full" />
+      </div>
+
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
+        <span class="w-2 h-2 rounded-full bg-brandOrange animate-pulse"></span>
+        <span>Portal Rasmi Sesi Persekolahan 2027</span>
+      </div>
+
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight max-w-4xl mx-auto">
+        Sistem Pengurusan Kokurikulum
+        <span class="block text-[#FFD3B6] mt-2">SK Pulau Indah 2 2027</span>
+      </h1>
+
+      <p class="mt-5 text-sm sm:text-base md:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
+        Platform berpusat untuk mengurus keahlian Unit Beruniform, Kelab &amp; Persatuan, Sukan &amp; Permainan serta Rumah Sukan secara pantas, telus, dan tersusun bagi melahirkan murid yang cemerlang.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <a href="#pendaftaran" onclick="return navigateTo('pendaftaran')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brandOrange hover:bg-brandOrangeDark text-white font-bold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+          </svg>
+          <span>Daftar Murid Tahun 4</span>
+        </a>
+        <a href="#statistik" onclick="return navigateTo('statistik')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border-2 border-white/80 text-white font-bold px-7 py-3.5 rounded-xl backdrop-blur-sm transition transform hover:-translate-y-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+          </svg>
+          <span>Lihat Statistik</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Curved SVG Accent Waves -->
+    <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none">
+      <svg class="w-full h-14 sm:h-20 md:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0,64 C320,120 520,0 880,64 C1160,114 1320,40 1440,56 L1440,120 L0,120 Z" fill="#F37021" fill-opacity="0.35"></path>
+        <path d="M0,80 C280,20 640,130 1040,60 C1240,25 1360,70 1440,84 L1440,120 L0,120 Z" fill="#F4F6F8"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== RINGKASAN KPI PANTAS ==================== -->
+  <section class="relative z-10 -mt-10 md:-mt-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Ringkasan statistik utama">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <!-- KPI 1 -->
+      <div class="bg-white rounded-2xl p-5 shadow-card border border-gray-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-brandGreen/10 text-brandGreen flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Jumlah Murid Aktif</p>
+          <p id="kpiTotal" class="font-display text-2xl font-extrabold text-[#111827] mt-0.5">0</p>
+        </div>
+      </div>
+
+      <!-- KPI 2 -->
+      <div class="bg-white rounded-2xl p-5 shadow-card border border-gray-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-brandOrange/10 text-brandOrange flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Unit Beruniform</p>
+          <p id="kpiBeruniform" class="font-display text-2xl font-extrabold text-[#111827] mt-0.5">4 Unit</p>
+        </div>
+      </div>
+
+      <!-- KPI 3 -->
+      <div class="bg-white rounded-2xl p-5 shadow-card border border-gray-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-brandGreen/10 text-brandGreen flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Kelab &amp; Sukan</p>
+          <p id="kpiKelabSukan" class="font-display text-2xl font-extrabold text-[#111827] mt-0.5">13 Unit</p>
+        </div>
+      </div>
+
+      <!-- KPI 4 -->
+      <div class="bg-white rounded-2xl p-5 shadow-card border border-gray-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-brandOrange/10 text-brandOrange flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Murid Tahun 4 Berdaftar</p>
+          <p id="kpiTahun4" class="font-display text-2xl font-extrabold text-brandOrange mt-0.5">0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AKSES PANTAS MODUL ==================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-14">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-brandOrange bg-orange-100 px-3 py-1 rounded-full mb-2">Akses Pantas</span>
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111827]">Modul Pengurusan Kokurikulum</h2>
+      <p class="text-sm text-gray-600 mt-1">Pilih modul di bawah untuk membuka halaman khusus masing-masing.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      <a href="#keahlian" onclick="return navigateTo('keahlian')" class="group bg-white rounded-2xl p-5 shadow-card border border-gray-100 hover:border-brandGreen/40 hover:-translate-y-0.5 transition flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-brandGreen/10 text-brandGreen flex items-center justify-center shrink-0 group-hover:bg-brandGreen group-hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-[#111827] group-hover:text-brandGreen transition">Keahlian Unit</h3>
+          <p class="text-xs text-gray-500 mt-1">Semak &amp; tapis ahli Unit Beruniform, Kelab &amp; Persatuan, dan Sukan &amp; Permainan.</p>
+        </div>
+      </a>
+
+      <a href="#rumah-sukan" onclick="return navigateTo('rumah-sukan')" class="group bg-white rounded-2xl p-5 shadow-card border border-gray-100 hover:border-brandOrange/40 hover:-translate-y-0.5 transition flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-brandOrange/10 text-brandOrange flex items-center justify-center shrink-0 group-hover:bg-brandOrange group-hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-[#111827] group-hover:text-brandOrange transition">Rumah Sukan</h3>
+          <p class="text-xs text-gray-500 mt-1">Lihat agihan ahli rumah Merah, Biru, Hijau dan Kuning secara tersusun.</p>
+        </div>
+      </a>
+
+      <a href="#statistik" onclick="return navigateTo('statistik')" class="group bg-white rounded-2xl p-5 shadow-card border border-gray-100 hover:border-brandGreen/40 hover:-translate-y-0.5 transition flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-brandGreen/10 text-brandGreen flex items-center justify-center shrink-0 group-hover:bg-brandGreen group-hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-[#111827] group-hover:text-brandGreen transition">Statistik &amp; Analisis</h3>
+          <p class="text-xs text-gray-500 mt-1">Carta Pai &amp; Carta Bar mengikut Tahun 4, 5, 6 serta perbandingan setiap unit.</p>
+        </div>
+      </a>
+
+      <a href="#laporan" onclick="return navigateTo('laporan')" class="group bg-white rounded-2xl p-5 shadow-card border border-gray-100 hover:border-brandOrange/40 hover:-translate-y-0.5 transition flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-brandOrange/10 text-brandOrange flex items-center justify-center shrink-0 group-hover:bg-brandOrange group-hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-[#111827] group-hover:text-brandOrange transition">Laporan Mingguan</h3>
+          <p class="text-xs text-gray-500 mt-1">Isi laporan perjumpaan, tanda senarai kehadiran ahli, dan cetak laporan rasmi.</p>
+        </div>
+      </a>
+
+      <a href="#pendaftaran" onclick="return navigateTo('pendaftaran')" class="group bg-white rounded-2xl p-5 shadow-card border border-gray-100 hover:border-brandGreen/40 hover:-translate-y-0.5 transition flex items-start gap-4 sm:col-span-2 lg:col-span-2">
+        <div class="w-11 h-11 rounded-xl bg-brandGreen/10 text-brandGreen flex items-center justify-center shrink-0 group-hover:bg-brandGreen group-hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-[#111827] group-hover:text-brandGreen transition">Pendaftaran Murid Tahun 4</h3>
+          <p class="text-xs text-gray-500 mt-1">Daftarkan keahlian baharu sesi 2027 terus ke dalam Google Sheets dengan agihan Rumah Sukan automatik.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== BARISAN PENTADBIR SEKOLAH ==================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-brandGreen bg-green-100 px-3 py-1 rounded-full mb-3">Kepimpinan Sekolah</span>
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111827]">Barisan Pentadbir SK Pulau Indah 2</h2>
+      <p class="text-sm sm:text-base text-gray-600 mt-2">Menerajui kecemerlangan akademik, sahsiah, dan kokurikulum sesi 2027.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Kad Pentadbir 1: Guru Besar -->
+      <div class="bg-white rounded-2xl p-6 text-center shadow-card border border-gray-100 hover:-translate-y-1 transition">
+        <div class="w-24 h-24 mx-auto rounded-full p-1 admin-ring shadow-md mb-4">
+          <div class="w-full h-full rounded-full border-2 border-white bg-brandGreen text-white font-display font-extrabold text-2xl flex items-center justify-center select-none" aria-label="Guru Besar">GB</div>
+        </div>
+        <h3 class="font-display font-bold text-base text-[#111827]">En. Ahmad Zaki bin Othman</h3>
+        <span class="inline-block mt-1.5 text-xs font-semibold text-white bg-brandOrange px-3 py-1 rounded-full">Guru Besar</span>
+        <p class="text-xs text-gray-500 mt-3">Pengerusi Jawatankuasa Induk Kokurikulum 2027</p>
+      </div>
+
+      <!-- Kad Pentadbir 2: PK Pentadbiran -->
+      <div class="bg-white rounded-2xl p-6 text-center shadow-card border border-gray-100 hover:-translate-y-1 transition">
+        <div class="w-24 h-24 mx-auto rounded-full p-1 admin-ring shadow-md mb-4">
+          <div class="w-full h-full rounded-full border-2 border-white bg-brandOrange text-white font-display font-extrabold text-2xl flex items-center justify-center select-none" aria-label="Penolong Kanan Pentadbiran">PKP</div>
+        </div>
+        <h3 class="font-display font-bold text-base text-[#111827]">Pn. Hjh. Noraini binti Salleh</h3>
+        <span class="inline-block mt-1.5 text-xs font-semibold text-white bg-brandGreen px-3 py-1 rounded-full">PK Pentadbiran</span>
+        <p class="text-xs text-gray-500 mt-3">Timbalan Pengerusi Pengurusan &amp; Kurikulum</p>
+      </div>
+
+      <!-- Kad Pentadbir 3: PK HEM -->
+      <div class="bg-white rounded-2xl p-6 text-center shadow-card border border-gray-100 hover:-translate-y-1 transition">
+        <div class="w-24 h-24 mx-auto rounded-full p-1 admin-ring shadow-md mb-4">
+          <div class="w-full h-full rounded-full border-2 border-white bg-brandGreen text-white font-display font-extrabold text-2xl flex items-center justify-center select-none" aria-label="Penolong Kanan Hal Ehwal Murid">HEM</div>
+        </div>
+        <h3 class="font-display font-bold text-base text-[#111827]">En. Mohd Faizal bin Ramli</h3>
+        <span class="inline-block mt-1.5 text-xs font-semibold text-white bg-brandGreen px-3 py-1 rounded-full">PK Hal Ehwal Murid</span>
+        <p class="text-xs text-gray-500 mt-3">Penyelaras Disiplin, Sahsiah &amp; Kebajikan Murid</p>
+      </div>
+
+      <!-- Kad Pentadbir 4: PK Kokurikulum -->
+      <div class="bg-white rounded-2xl p-6 text-center shadow-card border border-gray-100 hover:-translate-y-1 transition">
+        <div class="w-24 h-24 mx-auto rounded-full p-1 admin-ring shadow-md mb-4">
+          <div class="w-full h-full rounded-full border-2 border-white bg-brandOrange text-white font-display font-extrabold text-2xl flex items-center justify-center select-none" aria-label="Penolong Kanan Kokurikulum">PKK</div>
+        </div>
+        <h3 class="font-display font-bold text-base text-[#111827]">Pn. Siti Rahmah binti Ismail</h3>
+        <span class="inline-block mt-1.5 text-xs font-semibold text-white bg-brandOrange px-3 py-1 rounded-full">PK Kokurikulum</span>
+        <p class="text-xs text-gray-500 mt-3">Penyelaras Utama Unit, Kelab, Sukan &amp; Rumah Sukan</p>
+      </div>
+    </div>
+  </section>
+
+  </div> <!-- /data-page="utama" -->
+
+  <!-- ==================== HALAMAN: DIREKTORI KEAHLIAN & RUMAH SUKAN ==================== -->
+  <div data-page="direktori" class="page-view hidden">
+    <div class="relative hero-gradient text-white py-10 md:py-12 overflow-hidden">
+      <img src="assets/bangunan-skpi2.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-[center_32%] opacity-20 pointer-events-none select-none" />
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 border border-white/25 px-3 py-1 rounded-full mb-2">Direktori Kokurikulum</span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Keahlian Unit &amp; Rumah Sukan</h1>
+          <p class="text-sm text-white/85 mt-1">Semak, tapis, segerak dan urus rekod ahli mengikut kategori.</p>
+        </div>
+        <a href="#utama" onclick="return navigateTo('utama')" class="inline-flex items-center gap-1.5 self-start sm:self-auto bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl backdrop-blur-sm transition">
+          <span>&larr; Kembali ke Utama</span>
+        </a>
+      </div>
+    </div>
+  <!-- ==================== MODUL DIREKTORI KEAHLIAN ==================== -->
+  <section id="direktori" class="bg-brandBg py-10 md:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-brandOrange bg-orange-100 px-3 py-1 rounded-full">Direktori Keahlian</span>
+            <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-gray-100 text-gray-600 border border-gray-200">
+              <span class="w-2 h-2 rounded-full bg-gray-400 animate-pulse"></span>
+              <span>Menyambung Google Sheets...</span>
+            </span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111827]">Senarai Keahlian Mengikut Kategori</h2>
+          <p class="text-sm text-gray-600 mt-1">Senarai keahlian sedia ada setiap unit (Tab <code class="text-xs font-bold bg-gray-100 px-1.5 py-0.5 rounded">Keahlian</code> — diasingkan daripada Pendaftaran Baharu Tahun 4).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="syncBtn" onclick="syncFromGoogleSheet(true)" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-green-50 text-brandGreen border border-brandGreen/30 font-semibold text-sm px-4 py-2.5 rounded-xl transition disabled:opacity-60 disabled:cursor-not-allowed">
+            <svg id="syncBtnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 0019 13M18.36 5.64A9 9 0 005 11"/>
+            </svg>
+            <span>Segerak</span>
+          </button>
+          <button type="button" onclick="exportCsv()" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+            </svg>
+            <span>Eksport CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Kategori -->
+      <div class="flex flex-wrap gap-2 mb-6 border-b border-gray-200 pb-3" role="tablist" aria-label="Kategori kokurikulum">
+        <button type="button" role="tab" aria-selected="true" id="tab-beruniform" onclick="switchTab('beruniform')" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition bg-brandGreen text-white shadow-sm">
+          Unit Beruniform
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-kelab" onclick="switchTab('kelab')" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition bg-gray-100 text-gray-700 hover:bg-gray-200">
+          Kelab &amp; Persatuan
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-sukan" onclick="switchTab('sukan')" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition bg-gray-100 text-gray-700 hover:bg-gray-200">
+          Sukan &amp; Permainan
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-rumahSukan" onclick="switchTab('rumahSukan')" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition bg-gray-100 text-gray-700 hover:bg-gray-200">
+          Rumah Sukan
+        </button>
+      </div>
+
+      <!-- Bar Carian & Penapis -->
+      <div class="bg-brandBg rounded-2xl p-4 mb-6 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-5 relative">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+          </svg>
+          <input id="searchInput" type="text" oninput="renderTable()" placeholder="Cari nama murid atau kelas..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+        </div>
+        <div class="md:col-span-3">
+          <select id="filterTahun" onchange="renderTable()" aria-label="Tapis mengikut tahun" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange">
+            <option value="Semua">Semua Tahun</option>
+            <option value="4">Tahun 4</option>
+            <option value="5">Tahun 5</option>
+            <option value="6">Tahun 6</option>
+          </select>
+        </div>
+        <div class="md:col-span-4">
+          <select id="filterUnit" onchange="renderTable()" aria-label="Tapis mengikut unit" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange">
+            <option value="Semua">Semua Unit</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Info Ringkas Hasil -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-gray-500 mb-3 px-1">
+        <span id="tableCountInfo">Memaparkan 0 ahli</span>
+        <span id="activeCategoryLabel" class="text-brandGreen">Kategori: Unit Beruniform</span>
+      </div>
+
+      <!-- Jadual Responsif -->
+      <div class="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-brandGreen text-white text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-4 font-bold w-14">Bil</th>
+              <th class="py-3.5 px-4 font-bold">Nama Murid</th>
+              <th class="py-3.5 px-4 font-bold">Kelas</th>
+              <th class="py-3.5 px-4 font-bold">Tahun</th>
+              <th class="py-3.5 px-4 font-bold">Jantina</th>
+              <th class="py-3.5 px-4 font-bold">Unit / Rumah Sukan</th>
+              <th class="py-3.5 px-4 font-bold text-center w-24">Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="memberTableBody" class="divide-y divide-gray-100 text-sm bg-white">
+            <!-- Baris dijana melalui JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  </div> <!-- /data-page="direktori" -->
+
+  <!-- ==================== HALAMAN: STATISTIK ==================== -->
+  <div data-page="statistik" class="page-view hidden">
+    <div class="relative hero-gradient text-white py-10 md:py-12 overflow-hidden">
+      <img src="assets/bangunan-skpi2.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-[center_32%] opacity-20 pointer-events-none select-none" />
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 border border-white/25 px-3 py-1 rounded-full mb-2">Analisis Data</span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Statistik &amp; Taburan Keahlian</h1>
+          <p class="text-sm text-white/85 mt-1">Pecahan mengikut Tahun 4, Tahun 5, Tahun 6 serta perbandingan setiap unit.</p>
+        </div>
+        <a href="#utama" onclick="return navigateTo('utama')" class="inline-flex items-center gap-1.5 self-start sm:self-auto bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl backdrop-blur-sm transition">
+          <span>&larr; Kembali ke Utama</span>
+        </a>
+      </div>
+    </div>
+  <!-- ==================== PAPARAN STATISTIK INTERAKTIF ==================== -->
+  <section id="statistik" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-brandGreen bg-green-100 px-3 py-1 rounded-full mb-2">Analisis Data</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111827]">Statistik Keahlian (Pie Chart)</h2>
+        <p class="text-sm text-gray-600 mt-1">Pecahan mengikut Tahun (Tahun 4, Tahun 5, Tahun 6) bagi setiap kategori atau unit yang dipilih.</p>
+      </div>
+
+      <!-- Penapis Carta -->
+      <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+        <select id="statCategoryFilter" onchange="updateStatUnitOptions(); renderCharts();" aria-label="Kategori statistik" class="px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen">
+          <option value="semua">Semua Kategori</option>
+          <option value="beruniform">Unit Beruniform</option>
+          <option value="kelab">Kelab &amp; Persatuan</option>
+          <option value="sukan">Sukan &amp; Permainan</option>
+          <option value="rumahSukan">Rumah Sukan</option>
+        </select>
+        <select id="statUnitFilter" onchange="renderCharts()" aria-label="Unit statistik" class="px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen disabled:opacity-60 disabled:cursor-not-allowed">
+          <option value="Semua">Semua Unit</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Kad Pie Chart: Pecahan Mengikut Tahun -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-card border border-gray-100 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-[#111827]">Pecahan Mengikut Tahun</h3>
+            <p id="pieSubtitle" class="text-xs text-gray-500">Keseluruhan ahli berdaftar</p>
+          </div>
+          <span class="text-xs font-bold bg-orange-100 text-brandOrange px-2.5 py-1 rounded-lg">Pie Chart</span>
+        </div>
+
+        <div class="relative flex-1 flex items-center justify-center min-h-[260px]">
+          <canvas id="yearPieChart"></canvas>
+          <div id="pieEmptyState" class="hidden absolute inset-0 flex items-center justify-center text-sm font-medium text-gray-500 text-center px-4">
+            Tiada data bagi penapis yang dipilih.
+          </div>
+        </div>
+
+        <!-- Ringkasan Peratusan Bawah Carta -->
+        <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-gray-100 text-center">
+          <div class="bg-orange-50 rounded-xl p-2.5">
+            <div class="text-[11px] font-bold text-brandOrange">Tahun 4</div>
+            <div id="statT4" class="font-display font-extrabold text-base text-[#111827]">0 (0%)</div>
+          </div>
+          <div class="bg-green-50 rounded-xl p-2.5">
+            <div class="text-[11px] font-bold text-brandGreen">Tahun 5</div>
+            <div id="statT5" class="font-display font-extrabold text-base text-[#111827]">0 (0%)</div>
+          </div>
+          <div class="bg-slate-100 rounded-xl p-2.5">
+            <div class="text-[11px] font-bold text-brandSlate">Tahun 6</div>
+            <div id="statT6" class="font-display font-extrabold text-base text-[#111827]">0 (0%)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kad Bar Chart: Perbandingan Mengikut Unit -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-card border border-gray-100 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-[#111827]">Taburan Ahli Mengikut Unit</h3>
+            <p id="barSubtitle" class="text-xs text-gray-500">Perbandingan jumlah ahli bagi setiap unit dalam kategori dipilih</p>
+          </div>
+          <span class="text-xs font-bold bg-green-100 text-brandGreen px-2.5 py-1 rounded-lg">Bar Chart</span>
+        </div>
+
+        <div class="relative flex-1 min-h-[300px]">
+          <canvas id="unitBarChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div> <!-- /data-page="statistik" -->
+
+  <!-- ==================== HALAMAN: LAPORAN PERJUMPAAN MINGGUAN ==================== -->
+  <div data-page="laporan" class="page-view hidden">
+    <div class="relative hero-gradient text-white py-10 md:py-12 overflow-hidden">
+      <img src="assets/bangunan-skpi2.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-[center_32%] opacity-20 pointer-events-none select-none" />
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 border border-white/25 px-3 py-1 rounded-full mb-2">Rekod Aktiviti</span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Laporan Perjumpaan Mingguan</h1>
+          <p class="text-sm text-white/85 mt-1">Tanda kehadiran ahli unit, rekod aktiviti dan cetak laporan rasmi.</p>
+        </div>
+        <a href="#utama" onclick="return navigateTo('utama')" class="inline-flex items-center gap-1.5 self-start sm:self-auto bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl backdrop-blur-sm transition">
+          <span>&larr; Kembali ke Utama</span>
+        </a>
+      </div>
+    </div>
+  <!-- ==================== SEKSYEN LAPORAN PERJUMPAAN MINGGUAN ==================== -->
+  <section id="laporan" class="bg-brandBg py-10 md:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header Seksyen -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-brandGreen bg-green-100 px-3 py-1 rounded-full">Rekod Aktiviti</span>
+            <span id="reportSyncBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-gray-100 text-gray-600 border border-gray-200">
+              <span class="w-2 h-2 rounded-full bg-gray-400 animate-pulse"></span>
+              <span>Memeriksa sambungan laporan...</span>
+            </span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111827]">Laporan Perjumpaan Mingguan Kokurikulum</h2>
+          <p class="text-sm text-gray-600 mt-1">Rekod kehadiran, aktiviti, refleksi, dan cetak laporan rasmi bagi setiap perjumpaan mingguan unit.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="syncReportsFromSheet(true)" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-green-50 text-brandGreen border border-brandGreen/30 font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 0019 13M18.36 5.64A9 9 0 005 11"/>
+            </svg>
+            <span>Segerak Laporan</span>
+          </button>
+          <button type="button" onclick="exportReportsCsv()" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+            </svg>
+            <span>Eksport CSV Laporan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Ringkas Laporan -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-gray-100 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-brandGreen/10 text-brandGreen flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">Jumlah Laporan</p>
+            <p id="reportKpiTotal" class="font-display text-xl font-extrabold text-[#111827]">0</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-gray-100 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-brandOrange/10 text-brandOrange flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">Purata Kehadiran</p>
+            <p id="reportKpiAttendance" class="font-display text-xl font-extrabold text-brandOrange">0%</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-gray-100 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-brandGreen/10 text-brandGreen flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">Laporan Terkini</p>
+            <p id="reportKpiLatest" class="font-display text-base font-extrabold text-[#111827] truncate">Belum ada</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Borang Isi Laporan Mingguan -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-gray-200/80 mb-10">
+        <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-100">
+          <div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-[#111827]">Borang Laporan Perjumpaan Baharu</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Jumlah ahli unit diisi secara automatik berdasarkan direktori semasa (boleh disunting).</p>
+          </div>
+          <span id="reportPctPreview" class="shrink-0 inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-extrabold bg-green-50 text-brandGreen border border-green-200">
+            Kehadiran: 0%
+          </span>
+        </div>
+
+        <form id="weeklyReportForm" onsubmit="handleReportSubmit(event)" class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="rep-kategori" class="block text-xs font-bold text-gray-700 mb-1.5">Kategori Unit *</label>
+              <select id="rep-kategori" name="kategori" required onchange="updateReportUnitOptions()" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen">
+                <option value="beruniform">Unit Beruniform</option>
+                <option value="kelab">Kelab &amp; Persatuan</option>
+                <option value="sukan">Sukan &amp; Permainan</option>
+              </select>
+            </div>
+            <div>
+              <label for="rep-unit" class="block text-xs font-bold text-gray-700 mb-1.5">Nama Unit *</label>
+              <select id="rep-unit" name="unit" required onchange="autoFillReportTotalMembers()" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen">
+                <!-- Dijana oleh JS -->
+              </select>
+            </div>
+            <div>
+              <label for="rep-minggu" class="block text-xs font-bold text-gray-700 mb-1.5">Bilangan Perjumpaan *</label>
+              <select id="rep-minggu" name="minggu" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange">
+                <option value="Perjumpaan 1">Perjumpaan 1</option>
+                <option value="Perjumpaan 2">Perjumpaan 2</option>
+                <option value="Perjumpaan 3">Perjumpaan 3</option>
+                <option value="Perjumpaan 4">Perjumpaan 4</option>
+                <option value="Perjumpaan 5">Perjumpaan 5</option>
+                <option value="Perjumpaan 6">Perjumpaan 6</option>
+                <option value="Perjumpaan 7">Perjumpaan 7</option>
+                <option value="Perjumpaan 8">Perjumpaan 8</option>
+                <option value="Perjumpaan 9">Perjumpaan 9</option>
+                <option value="Perjumpaan 10">Perjumpaan 10</option>
+                <option value="Perjumpaan 11">Perjumpaan 11</option>
+                <option value="Perjumpaan 12">Perjumpaan 12</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label for="rep-tarikh" class="block text-xs font-bold text-gray-700 mb-1.5">Tarikh Perjumpaan *</label>
+              <input id="rep-tarikh" type="date" name="tarikh" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+            </div>
+            <div>
+              <label for="rep-masa" class="block text-xs font-bold text-gray-700 mb-1.5">Masa *</label>
+              <input id="rep-masa" type="text" name="masa" required value="1:30 - 3:00 ptg" placeholder="Contoh: 1:30 - 3:00 ptg" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+            </div>
+            <div>
+              <label for="rep-tempat" class="block text-xs font-bold text-gray-700 mb-1.5">Tempat *</label>
+              <input id="rep-tempat" type="text" name="tempat" required placeholder="Contoh: Dewan Terbuka / Padang" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="rep-hadir" class="block text-xs font-bold text-gray-700 mb-1.5">Hadir *</label>
+                <input id="rep-hadir" type="number" name="hadir" min="0" required oninput="updateReportAttendancePreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen" />
+              </div>
+              <div>
+                <label for="rep-jumlahAhli" class="block text-xs font-bold text-gray-700 mb-1.5">Jml. Ahli *</label>
+                <input id="rep-jumlahAhli" type="number" name="jumlahAhli" min="0" required oninput="updateReportAttendancePreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Senarai Kehadiran Ahli Unit (Tandakan Kehadiran) -->
+          <div class="rounded-2xl border border-brandGreen/25 bg-green-50/40 p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <div>
+                <h4 class="font-display font-bold text-sm sm:text-base text-[#111827] flex flex-wrap items-center gap-2">
+                  <span>Senarai Kehadiran Ahli Unit</span>
+                  <span id="attendanceChecklistUnitBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-brandGreen border border-brandGreen/30">Pengakap</span>
+                  <span id="attendanceChecklistSummary" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brandGreen text-white">0 / 0 Hadir</span>
+                </h4>
+                <p class="text-xs text-gray-600 mt-0.5">Tandakan murid yang hadir — bilangan hadir &amp; peratus akan dikira secara automatik.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="markAllAttendance(true)" class="px-3 py-1.5 rounded-lg bg-brandGreen hover:bg-brandGreenDark text-white text-xs font-bold transition">Tanda Semua Hadir</button>
+                <button type="button" onclick="markAllAttendance(false)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-gray-100 text-gray-700 border border-gray-300 text-xs font-semibold transition">Kosongkan</button>
+              </div>
+            </div>
+
+            <div class="relative mb-3">
+              <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+              </svg>
+              <input id="attendanceSearch" type="text" oninput="renderAttendanceChecklist()" placeholder="Cari nama murid atau kelas dalam senarai ini..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen" />
+            </div>
+
+            <div id="attendanceChecklistBody" class="max-h-72 overflow-y-auto rounded-xl border border-gray-200 bg-white divide-y divide-gray-100">
+              <!-- Dijana melalui JavaScript -->
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="rep-guru" class="block text-xs font-bold text-gray-700 mb-1.5">Guru Penasihat Hadir *</label>
+              <input id="rep-guru" type="text" name="guru" required placeholder="Contoh: Pn. Aminah, En. Hafiz" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen" />
+            </div>
+            <div>
+              <label for="rep-pelapor" class="block text-xs font-bold text-gray-700 mb-1.5">Nama Pelapor / Setiausaha *</label>
+              <input id="rep-pelapor" type="text" name="pelapor" required placeholder="Contoh: Pn. Siti Aminah binti Ali" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen" />
+            </div>
+          </div>
+
+          <div>
+            <label for="rep-aktiviti" class="block text-xs font-bold text-gray-700 mb-1.5">Tajuk &amp; Ringkasan Aktiviti Dijalankan *</label>
+            <textarea id="rep-aktiviti" name="aktiviti" rows="3" required placeholder="Terangkan aktiviti utama yang dijalankan sepanjang perjumpaan..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange"></textarea>
+          </div>
+
+          <div>
+            <label for="rep-refleksi" class="block text-xs font-bold text-gray-700 mb-1.5">Refleksi / Kekangan / Cadangan Penambahbaikan (Pilihan)</label>
+            <textarea id="rep-refleksi" name="refleksi" rows="2" placeholder="Catatan kekuatan aktiviti, murid tidak hadir, atau cadangan perjumpaan akan datang..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-end">
+            <button type="reset" onclick="setTimeout(() => { setDefaultReportDate(); autoFillReportTotalMembers(); }, 0)" class="px-6 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-100 transition">Set Semula</button>
+            <button type="submit" class="px-8 py-3 rounded-xl bg-brandGreen hover:bg-brandGreenDark text-white font-bold text-sm shadow-md hover:shadow-lg transition">Simpan Laporan Mingguan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Senarai Rekod Laporan -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-gray-200/80">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="font-display font-bold text-lg text-[#111827]">Senarai Laporan Dihantar</h3>
+            <p id="reportCountInfo" class="text-xs font-semibold text-gray-500 mt-0.5">Memaparkan 0 laporan</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full md:w-auto">
+            <input id="reportSearch" type="text" oninput="renderReportsTable()" placeholder="Cari unit / aktiviti / guru..." class="px-3.5 py-2 rounded-xl border border-gray-200 bg-brandBg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+            <select id="reportFilterKategori" onchange="updateReportFilterUnits(); renderReportsTable();" aria-label="Tapis kategori laporan" class="px-3.5 py-2 rounded-xl border border-gray-200 bg-brandBg text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandGreen/40">
+              <option value="Semua">Semua Kategori</option>
+              <option value="beruniform">Unit Beruniform</option>
+              <option value="kelab">Kelab &amp; Persatuan</option>
+              <option value="sukan">Sukan &amp; Permainan</option>
+            </select>
+            <select id="reportFilterUnit" onchange="renderReportsTable()" aria-label="Tapis unit laporan" class="px-3.5 py-2 rounded-xl border border-gray-200 bg-brandBg text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandGreen/40">
+              <option value="Semua">Semua Unit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-gray-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-brandSlate text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-bold">Perjumpaan &amp; Tarikh</th>
+                <th class="py-3.5 px-4 font-bold">Kategori / Unit</th>
+                <th class="py-3.5 px-4 font-bold">Aktiviti Utama</th>
+                <th class="py-3.5 px-4 font-bold">Kehadiran</th>
+                <th class="py-3.5 px-4 font-bold">Pelapor</th>
+                <th class="py-3.5 px-4 font-bold text-center w-28">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody" class="divide-y divide-gray-100 text-sm bg-white">
+              <!-- Dijana melalui JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div> <!-- /data-page="laporan" -->
+
+  <!-- ==================== HALAMAN: PENDAFTARAN TAHUN 4 ==================== -->
+  <div data-page="pendaftaran" class="page-view hidden">
+    <div class="relative hero-gradient text-white py-10 md:py-12 overflow-hidden">
+      <img src="assets/bangunan-skpi2.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-[center_32%] opacity-20 pointer-events-none select-none" />
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 border border-white/25 px-3 py-1 rounded-full mb-2">Kemasukan 2027</span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Pendaftaran Keahlian Tahun 4</h1>
+          <p class="text-sm text-white/85 mt-1">Daftarkan murid baharu terus ke dalam direktori &amp; Google Sheets.</p>
+        </div>
+        <a href="#utama" onclick="return navigateTo('utama')" class="inline-flex items-center gap-1.5 self-start sm:self-auto bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl backdrop-blur-sm transition">
+          <span>&larr; Kembali ke Utama</span>
+        </a>
+      </div>
+    </div>
+  <!-- ==================== SEKSYEN PENDAFTARAN TAHUN 4 ==================== -->
+  <section id="pendaftaran" class="bg-brandBg py-10 md:py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <!-- Kad Pautan Khas Portal Murid -->
+      <div class="bg-gradient-to-r from-brandGreen to-brandGreenDark text-white rounded-2xl p-4 sm:p-5 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-orange-200">Pautan Kongsi Untuk Murid</p>
+          <p class="font-display font-bold text-base sm:text-lg mt-0.5">Portal Khas Pendaftaran Murid Tahun 4 (<code class="text-xs bg-white/15 px-1.5 py-0.5 rounded">daftar.html</code>)</p>
+          <p class="text-xs text-white/85 mt-0.5">Hanya memaparkan borang pendaftaran &amp; kuota langsung (tanpa senarai murid lain, Statistik atau Laporan Mingguan).</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" onclick="copyStudentPortalLink()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-bold transition">Salin Pautan</button>
+          <a href="daftar.html" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white text-xs sm:text-sm font-bold shadow-sm transition">Buka Portal Murid</a>
+        </div>
+      </div>
+
+      <!-- Borang Pendaftaran Tahun 4 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-gray-200/80 shadow-soft">
+        <div class="text-center mb-8">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-brandOrange bg-orange-100 px-3 py-1 rounded-full mb-2">Kemasukan 2027</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111827]">Pendaftaran Keahlian Baharu Tahun 4</h2>
+          <p class="text-sm text-gray-600 mt-2">Lengkapkan maklumat murid di bawah. Pilihan unit akan dikunci secara automatik apabila kuota Tahun 4 penuh.</p>
+        </div>
+
+        <form id="inlineRegisterForm" onsubmit="handleFormSubmit(event, 'inline')" class="space-y-5">
+          <div id="inline-closed-banner" class="hidden rounded-2xl border border-red-200 bg-red-50 px-4 py-3.5 text-sm text-red-800 flex items-start gap-3" role="alert">
+            <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+            <div>
+              <p class="font-bold">Pendaftaran Tahun 4 Ditutup</p>
+              <p id="inline-closed-reason" class="text-xs text-red-700 mt-0.5">Semua kuota unit telah penuh. Murid tidak lagi boleh mengisi borang ini.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="inline-nama" class="block text-xs font-bold text-gray-700 mb-1.5">Nama Penuh Murid *</label>
+              <input id="inline-nama" type="text" name="nama" required placeholder="Contoh: Muhammad Rayyan bin Hakim" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+            </div>
+            <div>
+              <label for="inline-mykid" class="block text-xs font-bold text-gray-700 mb-1.5">No. MyKid / ID Delima (Pilihan)</label>
+              <input id="inline-mykid" type="text" name="mykid" placeholder="Contoh: 170512-10-1234" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inline-kelas" class="block text-xs font-bold text-gray-700 mb-1.5">Kelas Tahun 4 *</label>
+              <select id="inline-kelas" name="kelas" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange">
+                <option value="4 Bestari">4 Bestari</option>
+                <option value="4 Cemerlang">4 Cemerlang</option>
+                <option value="4 Dedikasi">4 Dedikasi</option>
+                <option value="4 Efisien">4 Efisien</option>
+              </select>
+            </div>
+            <div>
+              <label for="inline-jantina" class="block text-xs font-bold text-gray-700 mb-1.5">Jantina *</label>
+              <select id="inline-jantina" name="jantina" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange">
+                <option value="Lelaki">Lelaki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="inline-beruniform" class="block text-xs font-bold text-gray-700 mb-1.5">Unit Beruniform *</label>
+              <select id="inline-beruniform" name="beruniform" required onchange="updateQuotaHint('inline', 'beruniform')" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen">
+                <!-- Dijana oleh JS beserta kuota langsung -->
+              </select>
+              <p id="inline-quota-beruniform" class="text-[11px] font-semibold mt-1.5 text-brandGreen"></p>
+            </div>
+            <div>
+              <label for="inline-kelab" class="block text-xs font-bold text-gray-700 mb-1.5">Kelab &amp; Persatuan *</label>
+              <select id="inline-kelab" name="kelab" required onchange="updateQuotaHint('inline', 'kelab')" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen">
+                <!-- Dijana oleh JS beserta kuota langsung -->
+              </select>
+              <p id="inline-quota-kelab" class="text-[11px] font-semibold mt-1.5 text-brandGreen"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="inline-sukan" class="block text-xs font-bold text-gray-700 mb-1.5">Sukan &amp; Permainan *</label>
+            <select id="inline-sukan" name="sukan" required onchange="updateQuotaHint('inline', 'sukan')" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen">
+              <!-- Dijana oleh JS beserta kuota langsung -->
+            </select>
+            <p id="inline-quota-sukan" class="text-[11px] font-semibold mt-1.5 text-brandGreen"></p>
+          </div>
+
+          <div class="pt-3 flex flex-col sm:flex-row gap-3 justify-end">
+            <button type="reset" onclick="setTimeout(() => refreshQuotaUI(), 0)" class="px-6 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-100 transition">Set Semula</button>
+            <button type="submit" class="px-8 py-3 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-sm shadow-md hover:shadow-lg transition">Simpan &amp; Daftar Keahlian</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Ringkasan Kuota Setiap Unit (Tahun 4) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-brandGreen bg-green-100 px-3 py-1 rounded-full">Status Kuota Langsung</span>
+              <span id="t4SyncBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-gray-100 text-gray-600 border border-gray-200">
+                <span class="w-2 h-2 rounded-full bg-gray-400 animate-pulse"></span>
+                <span>Memeriksa sambungan Tahun 4...</span>
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827]">Kuota Pendaftaran Baharu Tahun 4</h3>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Kuota ini <strong>khusus untuk Pendaftaran Baharu Tahun 4</strong> (Tab <code class="text-[11px] font-bold bg-gray-100 px-1.5 py-0.5 rounded">PendaftaranTahun4</code>) dan diasingkan daripada senarai keahlian sedia ada.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="syncTahun4FromSheet(true)" class="inline-flex items-center gap-1.5 bg-white hover:bg-green-50 text-brandGreen border border-brandGreen/30 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 0019 13M18.36 5.64A9 9 0 005 11"/>
+              </svg>
+              <span>Segerak</span>
+            </button>
+            <button type="button" onclick="exportTahun4Csv()" class="inline-flex items-center gap-1.5 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+              </svg>
+              <span>Eksport CSV</span>
+            </button>
+          </div>
+        </div>
+        <div id="quotaOverviewContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Dijana melalui JavaScript -->
+        </div>
+      </div>
+
+      <!-- Senarai Pendaftaran Baharu Tahun 4 (Berasingan daripada Keahlian Sedia Ada) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-card">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="font-display font-bold text-lg text-[#111827]">Senarai Pendaftaran Baharu Tahun 4</h3>
+            <p id="t4CountInfo" class="text-xs font-semibold text-gray-500 mt-0.5">Memaparkan 0 pendaftaran baharu</p>
+          </div>
+          <div class="relative w-full md:w-72">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+            </svg>
+            <input id="t4SearchInput" type="text" oninput="renderTahun4Table()" placeholder="Cari nama murid, kelas atau unit..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-200 bg-brandBg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-gray-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-brandOrange text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 font-bold w-12">Bil</th>
+                <th class="py-3 px-4 font-bold">Nama Murid</th>
+                <th class="py-3 px-4 font-bold">Kelas</th>
+                <th class="py-3 px-4 font-bold">Unit Beruniform</th>
+                <th class="py-3 px-4 font-bold">Kelab &amp; Persatuan</th>
+                <th class="py-3 px-4 font-bold">Sukan &amp; Permainan</th>
+                <th class="py-3 px-4 font-bold text-center w-20">Padam</th>
+              </tr>
+            </thead>
+            <tbody id="t4TableBody" class="divide-y divide-gray-100 text-xs sm:text-sm bg-white">
+              <!-- Dijana melalui JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div> <!-- /data-page="pendaftaran" -->
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative hero-gradient text-white pt-16 pb-10 overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 leading-none pointer-events-none rotate-180">
+      <svg class="w-full h-10 sm:h-14" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F4F6F8"></path>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-white p-1 shadow-lg ring-2 ring-white/30 flex items-center justify-center shrink-0">
+          <img src="assets/logo-skpi2.png" alt="Logo SK Pulau Indah 2" class="w-full h-full object-contain rounded-full" />
+        </div>
+        <div>
+          <h3 class="font-display font-extrabold text-lg">Sistem Pengurusan Kokurikulum SK Pulau Indah 2</h3>
+          <p class="text-sm text-white/80 mt-1">Sesi Persekolahan 2027 • 42920 Pelabuhan Klang, Selangor Darul Ehsan.</p>
+        </div>
+      </div>
+      <div class="text-xs text-white/80">
+        &copy; 2027 Unit Kokurikulum SK Pulau Indah 2. Hak Cipta Terpelihara.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL TAMBAH KEAHLIAN ==================== -->
+  <div id="registerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleModalBackdropClick(event)">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-100 modal-panel">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-brandGreen text-white rounded-t-3xl">
+        <div>
+          <h3 id="modalTitle" class="font-display font-bold text-lg">Tambah Keahlian Baharu (Tahun 4)</h3>
+          <p class="text-xs text-white/80">Masukkan maklumat murid untuk didaftarkan ke dalam semua kategori.</p>
+        </div>
+        <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-white/15 transition" aria-label="Tutup modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="modalRegisterForm" onsubmit="handleFormSubmit(event, 'modal')" class="p-6 space-y-4">
+        <div id="modal-closed-banner" class="hidden rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 flex items-start gap-2.5" role="alert">
+          <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          <div>
+            <p class="font-bold">Pendaftaran Tahun 4 Ditutup</p>
+            <p id="modal-closed-reason" class="text-xs text-red-700 mt-0.5">Semua kuota unit telah penuh. Murid tidak lagi boleh mengisi borang ini.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="modal-nama" class="block text-xs font-bold text-gray-700 mb-1">Nama Penuh Murid *</label>
+            <input id="modal-nama" type="text" name="nama" required placeholder="Nama penuh murid" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+          </div>
+          <div>
+            <label for="modal-mykid" class="block text-xs font-bold text-gray-700 mb-1">No. MyKid / ID Delima</label>
+            <input id="modal-mykid" type="text" name="mykid" placeholder="Pilihan" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="modal-kelas" class="block text-xs font-bold text-gray-700 mb-1">Kelas Tahun 4 *</label>
+            <select id="modal-kelas" name="kelas" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange">
+              <option value="4 Bestari">4 Bestari</option>
+              <option value="4 Cemerlang">4 Cemerlang</option>
+              <option value="4 Dedikasi">4 Dedikasi</option>
+              <option value="4 Efisien">4 Efisien</option>
+            </select>
+          </div>
+          <div>
+            <label for="modal-jantina" class="block text-xs font-bold text-gray-700 mb-1">Jantina *</label>
+            <select id="modal-jantina" name="jantina" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange/40 focus:border-brandOrange">
+              <option value="Lelaki">Lelaki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="modal-beruniform" class="block text-xs font-bold text-gray-700 mb-1">Unit Beruniform *</label>
+            <select id="modal-beruniform" name="beruniform" required onchange="updateQuotaHint('modal', 'beruniform')" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen">
+              <!-- Dijana oleh JS beserta kuota langsung -->
+            </select>
+            <p id="modal-quota-beruniform" class="text-[11px] font-semibold mt-1 text-brandGreen"></p>
+          </div>
+          <div>
+            <label for="modal-kelab" class="block text-xs font-bold text-gray-700 mb-1">Kelab &amp; Persatuan *</label>
+            <select id="modal-kelab" name="kelab" required onchange="updateQuotaHint('modal', 'kelab')" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen">
+              <!-- Dijana oleh JS beserta kuota langsung -->
+            </select>
+            <p id="modal-quota-kelab" class="text-[11px] font-semibold mt-1 text-brandGreen"></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-sukan" class="block text-xs font-bold text-gray-700 mb-1">Sukan &amp; Permainan *</label>
+          <select id="modal-sukan" name="sukan" required onchange="updateQuotaHint('modal', 'sukan')" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-brandGreen/40 focus:border-brandGreen">
+            <!-- Dijana oleh JS beserta kuota langsung -->
+          </select>
+          <p id="modal-quota-sukan" class="text-[11px] font-semibold mt-1 text-brandGreen"></p>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3 border-t border-gray-100">
+          <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition">Batal</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white text-sm font-bold shadow-md transition">Daftar Sekarang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PRATONTON / CETAK LAPORAN ==================== -->
+  <div id="reportViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="reportViewTitle" onclick="handleReportModalBackdropClick(event)">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-gray-100 modal-panel">
+      <div class="no-print flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-brandGreen text-white rounded-t-3xl">
+        <h3 id="reportViewTitle" class="font-display font-bold text-lg">Pratonton Laporan Perjumpaan Mingguan</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 bg-brandOrange hover:bg-brandOrangeDark text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span>Cetak / PDF</span>
+          </button>
+          <button type="button" onclick="closeReportModal()" class="p-2 rounded-xl hover:bg-white/15 transition" aria-label="Tutup pratonton laporan">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="reportPrintableContent" class="p-6 sm:p-8 text-[#111827]">
+        <!-- Dijana melalui JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

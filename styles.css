@@ -1,0 +1,81 @@
+/* Kesan visual khas untuk gradien, modal & toast */
+.hero-gradient {
+  background: linear-gradient(125deg, #074F25 0%, #0B6E34 52%, #F37021 100%);
+}
+
+.admin-ring {
+  background: linear-gradient(135deg, #F37021 0%, #0B6E34 100%);
+}
+
+.toast-enter {
+  animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-panel {
+  animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.page-view {
+  animation: pageFade 0.2s ease-out;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    transform: scale(0.96) translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Mod Cetak Laporan Rasmi (A4) */
+@media print {
+  body > *:not(#reportViewModal) {
+    display: none !important;
+  }
+
+  #reportViewModal {
+    position: static !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+
+  #reportViewModal > div {
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    animation: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
